@@ -1,0 +1,330 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caleb Lim — Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182133;
+      --text: #e6edf7;
+      --muted: #9fb0c8;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --border: rgba(255, 255, 255, 0.09);
+      --max: 1040px;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 36%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(11, 15, 23, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand { font-weight: 700; letter-spacing: 0.2px; color: var(--text); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    main { max-width: var(--max); margin: 0 auto; padding: 0 20px 72px; }
+    section { padding-top: 64px; }
+
+    .hero {
+      padding-top: 56px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      color: var(--accent-2);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: rgba(52, 211, 153, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.12; margin: 0 0 14px; }
+    h2 { font-size: 1.55rem; margin: 0 0 18px; letter-spacing: -0.01em; }
+    h3 { font-size: 1.1rem; margin: 0 0 8px; }
+    p { margin: 0 0 12px; color: var(--muted); }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid var(--border);
+    }
+    .btn-primary { background: var(--accent); color: #06121c; border-color: transparent; }
+    .btn-secondary { background: var(--surface); color: var(--text); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .photo-box {
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      background: linear-gradient(160deg, var(--surface-2), var(--surface));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tag {
+      font-size: 0.82rem;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+    li { margin-bottom: 6px; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .stat strong { display: block; font-size: 1.25rem; color: var(--text); }
+    .stat span { font-size: 0.82rem; color: var(--muted); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .nav-links { gap: 10px; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#top">Caleb Lim</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#athletics">Athletics</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Singapore Citizen · SMU CS Incoming</span>
+        <h1>Building at the intersection of computer science, operations, and leadership.</h1>
+        <p>
+          I’m Caleb Lim—an incoming BSc Computer Science student at Singapore Management University,
+          former VJC volleyball top scorer, and hands-on operations contributor at Biomedix.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">View Projects</a>
+          <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>66.75 / 70</strong><span>VJC A-Level Rank Points</span></div>
+          <div class="stat"><strong>4 Titles</strong><span>Champions / Gold Medals</span></div>
+          <div class="stat"><strong>Python 3.14</strong><span>OOP Project Builder</span></div>
+        </div>
+      </div>
+      <div class="photo-box">
+        <strong>Professional Photo</strong>
+        <span style="font-size: 0.86rem; margin-top: 6px;">Replace with &lt;img src="caleb.jpg" alt="Caleb Lim"&gt;</span>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About &amp; Focus</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Personal Positioning</h3>
+          <p>
+            Aspiring technology professional combining quantitative foundations, commercial operations exposure,
+            and competitive team discipline. Focused on turning technical systems into practical organisational impact.
+          </p>
+          <div class="tags">
+            <span class="tag">Discipline</span>
+            <span class="tag">Resilience</span>
+            <span class="tag">Adaptability</span>
+            <span class="tag">Initiative</span>
+            <span class="tag">Ownership</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Target Domains &amp; Interests</h3>
+          <ul>
+            <li><strong>Sectors:</strong> Fintech, GovTech, Biomedical Technology, Defence Technology</li>
+            <li><strong>Tech:</strong> AI/ML, cybersecurity, software engineering, systems development</li>
+            <li><strong>Business &amp; Personal:</strong> Entrepreneurship, business analytics, strength training, golf</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Singapore Management University (SMU)</h3>
+          <p><strong>Prospective Student</strong> · BSc in Computer Science</p>
+          <p>Exploring AI, cybersecurity, software development, and business applications of technology.</p>
+        </div>
+        <div class="card">
+          <h3>Victoria Junior College (VJC)</h3>
+          <p><strong>Singapore-Cambridge GCE A-Level</strong> · 66.75 / 70 Rank Points</p>
+          <ul>
+            <li>Mathematics: A · Economics: A</li>
+            <li>Physics: B · General Paper: B</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="card">
+        <h3>Biomedix — Biomedical Distribution</h3>
+        <p>Operational &amp; administrative support across inventory and accounting workflows.</p>
+        <ul>
+          <li>Recorded inbound stock receipts and outbound customer dispatches in inventory systems.</li>
+          <li>Logged monetary transactions in accounting systems and maintained business documentation.</li>
+          <li>Developed accuracy, auditability, and operational accountability in a distribution environment.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Technical Projects</h2>
+      <div class="card">
+        <h3>Python Bank <span class="badge">Python 3.14 · OOP</span></h3>
+        <p>
+          Menu-driven banking simulation built across iPad and Windows workflows to apply object-oriented
+          design and defensive input handling.
+        </p>
+        <ul>
+          <li>Multi-account support with account holders, balances, deposits, withdrawals, and selection flows.</li>
+          <li>Implemented classes, instance attributes, encapsulation/name-mangling, conditionals, and exception handling.</li>
+          <li>Explored functions, lists/dictionaries, inheritance, method overriding, and <code>super()</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="athletics">
+      <h2>Leadership &amp; Volleyball Achievements</h2>
+      <div class="card" style="margin-bottom: 18px;">
+        <h3>Victoria Junior College — Competitive Volleyball</h3>
+        <p>
+          Two years as <strong>Outside Hitter</strong> and <strong>unofficial on-court leader</strong>; recognised as a
+          <strong>top scorer in the A Division</strong>. Focused on communication, morale, and execution under pressure.
+        </p>
+      </div>
+      <div class="card" style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Competition</th>
+              <th>Date / Year</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>ActiveSG Cup</td><td>June 2023</td><td><span class="badge">Champion</span></td></tr>
+            <tr><td>Malaysia Competition</td><td>2024</td><td><span class="badge">Gold Medal</span></td></tr>
+            <tr><td>Rex V Games</td><td>2024</td><td><span class="badge">Regional Champion</span></td></tr>
+            <tr><td>ActiveSG Cup</td><td>November 2024</td><td>Runner-up</td></tr>
+            <tr><td>ActiveSG Cup</td><td>June 2025</td><td><span class="badge">Champion</span></td></tr>
+            <tr><td>Pesta Sukan</td><td>2025</td><td><span class="badge">Champion</span></td></tr>
+            <tr><td>ActiveSG Cup</td><td>November 2025</td><td>Runner-up</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact &amp; Links</h2>
+      <div class="grid-3">
+        <div class="card"><h3>Email</h3><p>Add your professional email</p></div>
+        <div class="card"><h3>LinkedIn &amp; GitHub</h3><p>Link profiles &amp; <code>Python Bank</code> repo</p></div>
+        <div class="card"><h3>Resume / CV</h3><p>Host a 1-page PDF download</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Caleb Lim · Singapore · Portfolio Draft
+  </footer>
+</body>
+</html>
